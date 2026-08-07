@@ -34,13 +34,13 @@
         .btn-back {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
             margin-left: 20px; /* <--- Tambahkan ini (sesuaikan nilainya) */
             background-color: #ffffff;
             color: #0284c7; /* DIUBAH: Biru Teks Tombol */
             border: 1px solid #bae6fd; /* DIUBAH: Border Tombol lebih terang sesuai #0284c7 */
             padding: 8px 16px;
-            border-radius: 6px;
+            border-radius: 10px;
             font-size: 9pt;
             font-weight: 700;
             text-decoration: none;
@@ -121,7 +121,7 @@
         .gallery-grid {
             display: grid;
             justify-content: center;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 320px));
+            grid-template-columns: repeat(auto-fill, minmax(280px, 420px));
             gap: 20px;
         }
 
@@ -200,8 +200,9 @@
 
         .modal-content {
             background: white;
-            max-width: 800px;
+            max-width: 500px;
             width: 100%;
+            height: 100%;
             border-radius: 10px;
             overflow: hidden;
             position: relative;
@@ -210,7 +211,7 @@
 
         .modal-content img {
             width: 100%;
-            max-height: 500px;
+            max-height: 400px;
             object-fit: cover;
         }
 
