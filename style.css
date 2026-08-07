@@ -540,6 +540,18 @@ ul {
     top: -2px;
 }
 
+/* Custom Map Style */
+.map-container-box {
+    padding: 16px;
+    background: #ffffff;
+}
+
+#map {
+    border: 1px solid var(--border-color);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    z-index: 1; /* Menjaga agar z-index tidak menutupi navbar */
+}
+
 /* Footer */
 .footer {
     background: var(--text-primary);
