@@ -40,8 +40,8 @@
             align-items: center;
             gap: 8px;
             background-color: #ffffff;
-            color: #0284c7; /* DIUBAH: Biru Teks Tombol */
-            border: 1px solid #bae6fd; /* DIUBAH: Border Tombol lebih terang sesuai #0284c7 */
+            color: #0284c7;
+            border: 1px solid #bae6fd;
             padding: 8px 16px;
             border-radius: 6px;
             font-size: 9pt;
@@ -52,23 +52,22 @@
         }
 
         .btn-back:hover {
-            background-color: #0284c7; /* DIUBAH: Background Hover */
+            background-color: #0284c7;
             color: #ffffff;
-            border-color: #0284c7; /* DIUBAH: Border Hover */
-            box-shadow: 0 4px 6px rgba(2, 132, 199, 0.2); /* DIUBAH: Shadow Hover */
+            border-color: #0284c7;
+            box-shadow: 0 4px 6px rgba(2, 132, 199, 0.2);
             transform: translateY(-1px);
         }
 
         /* Container Pembungkus Dokumen Utama */
         .document-wrapper {
             max-width: 2000px;
-            margin: 60px auto 20px auto;
-            padding: 0 15px;
+            margin: 60px auto 100px auto;
+            padding: 15px;
         }
 
         /* Top Header Container */
         .header-card {
-            /* DIUBAH: Gradient menggunakan variasi #0284c7 */
             background: linear-gradient(135deg, #075985 0%, #0284c7 100%);
             color: #ffffff;
             padding: 18px 22px;
@@ -90,12 +89,12 @@
             font-size: 10.5pt;
             font-weight: 600;
             margin: 0 0 8px 0;
-            color: #e0f2fe; /* DIUBAH: Subtitle teks lebih terang */
+            color: #e0f2fe;
         }
 
         .header-meta {
             font-size: 8.5pt;
-            color: #f0f9ff; /* DIUBAH: Meta teks lebih terang */
+            color: #f0f9ff;
             border-top: 1px solid rgba(255, 255, 255, 0.25);
             padding-top: 8px;
             margin-top: 6px;
@@ -105,7 +104,7 @@
         /* Intro Box */
         .intro-box {
             background-color: #ffffff;
-            border-left: 4px solid #0284c7; /* DIUBAH: Border Kiri */
+            border-left: 4px solid #0284c7;
             padding: 10px 14px;
             font-size: 8.5pt;
             color: #334155;
@@ -116,7 +115,7 @@
 
         /* Section Headings */
         .section-header {
-            background-color: #0284c7; /* DIUBAH: Background Header Seksi */
+            background-color: #0284c7;
             color: #ffffff;
             font-size: 9.5pt;
             font-weight: 700;
@@ -147,7 +146,7 @@
         .card {
             background-color: #ffffff;
             border: 1px solid #cbd5e1;
-            border-top: 3px solid #0284c7; /* DIUBAH: Border Atas Card */
+            border-top: 3px solid #0284c7;
             border-radius: 6px;
             padding: 12px;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
@@ -169,31 +168,8 @@
         .card-subtitle {
             font-size: 8.5pt;
             font-weight: 700;
-            color: #0284c7; /* DIUBAH: Subtitle Card */
+            color: #0284c7;
             margin-bottom: 8px;
-        }
-
-        /* Key-Value Styles */
-        .info-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 8px;
-            font-size: 8.5pt;
-        }
-
-        .info-table td {
-            padding: 5px 6px;
-            border-bottom: 1px solid #f1f5f9;
-        }
-
-        .info-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .info-label {
-            font-weight: 700;
-            color: #075985; /* DIUBAH: Label teks (biru lebih tua dari #0284c7) */
-            width: 40%;
         }
 
         /* Lists */
@@ -210,9 +186,9 @@
 
         /* Callout Box */
         .callout-box {
-            background-color: #f0f9ff; /* DIUBAH: BG sangat terang dari #0284c7 */
-            border: 1px solid #bae6fd; /* DIUBAH: Border terang */
-            border-left: 4px solid #0284c7; /* DIUBAH: Border aksen */
+            background-color: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-left: 4px solid #0284c7;
             border-radius: 6px;
             padding: 10px 14px;
             margin-top: 10px;
@@ -222,7 +198,7 @@
         .callout-title {
             font-size: 9pt;
             font-weight: 700;
-            color: #075985; /* DIUBAH: Judul Callout */
+            color: #075985;
             margin-top: 0;
             margin-bottom: 4px;
         }
@@ -235,7 +211,7 @@
         }
 
         /* ======================================= */
-        /* TAMBAHAN STYLING UNTUK GAMBAR / FOTO   */
+        /* STYLING UNTUK GAMBAR / FOTO            */
         /* ======================================= */
         .card-image-container {
             width: 100%;
@@ -252,6 +228,7 @@
             object-fit: cover;
             display: block;
             transition: transform 0.3s ease;
+            cursor: pointer; /* Indikator bahwa gambar bisa diklik */
         }
 
         .card-image-container:hover .card-image {
@@ -265,6 +242,62 @@
             text-align: center;
             padding: 4px;
             background-color: #f1f5f9;
+        }
+
+        /* ======================================= */
+        /* MODAL FULLSCREEN LIGHTBOX STYLING      */
+        /* ======================================= */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .modal-caption {
+            color: #ffffff;
+            margin-top: 15px;
+            font-size: 11pt;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #ffffff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s ease;
+            user-select: none;
+        }
+
+        .close-btn:hover {
+            color: #38bdf8;
         }
 
         /* Footer */
@@ -290,9 +323,9 @@
             text-align: right;
         }
 
-        /* Sembunyikan Tombol Kembali & Sesuaikan Margin Saat Dicetak / Export PDF */
+        /* Sembunyikan Navigasi & Modal saat Cetak/PDF */
         @media print {
-            .navigation-bar {
+            .navigation-bar, .modal {
                 display: none !important;
             }
             .document-wrapper {
@@ -301,14 +334,14 @@
                 max-width: 100% !important;
             }
             .card-image {
-                height: 120px; /* Menyesuaikan tinggi foto saat cetak agar tetap rapi */
+                height: 120px;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- Navigasi Tombol Kembali (Posisi Mentok Kiri Atas) -->
+    <!-- Navigasi Tombol Kembali -->
     <div class="navigation-bar">
         <a href="index.html#potensi" class="btn-back">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -341,14 +374,12 @@
             <tr>
                 <td>
                     <div class="card">
-                        <!-- TAMBAHAN FOTO 1 -->
                         <div class="card-image-container">
                             <img src="tugu.jpg" alt="TUGU PENDARATAN" class="card-image">
-                            <div class="image-caption"></div>
+                            <div class="image-caption">Tugu Pendaratan Injil Kampung Yopmeos</div>
                         </div>
                         <div class="card-title">PESONA ALAM & SEJARAH</div>
-                        <div class="card-subtitle">TUGU PENDARATAN INJIL
-                            KAMPUNG YOPMEOS</div>
+                        <div class="card-subtitle">TUGU PENDARATAN INJIL KAMPUNG YOPMEOS</div>
                         <p style="font-size: 8.5pt; margin-top: 0; margin-bottom: 8px; color: #334155;">
                             Di tempat ini, terang Injil mulai dikenal, menumbuhkan iman, kasih, dan persaudaraan yang terus diwariskan dari generasi ke generasi.
                         </p>
@@ -356,7 +387,6 @@
                 </td>
                 <td>
                     <div class="card">
-                        <!-- TAMBAHAN FOTO 2 -->
                         <div class="card-image-container">
                             <img src="https://via.placeholder.com/400x250/0284c7/ffffff?text=Foto+Terumbu+Karang" alt="Terumbu Karang & Snorkeling" class="card-image">
                             <div class="image-caption">Keindahan Terumbu Karang & Spot Snorkeling</div>
@@ -380,9 +410,8 @@
             <tr>
                 <td>
                     <div class="card">
-                        <!-- TAMBAHAN FOTO 3 -->
                         <div class="card-image-container">
-                            <img src="mangrouv.jpg" class="card-image">
+                            <img src="mangrouv.jpg" alt="Sabuk Hijau Hutan Mangrove" class="card-image">
                             <div class="image-caption">Ekosistem Sabuk Hijau Hutan Mangrove Alami</div>
                         </div>
                         <div class="card-title">PERAN EKOSISTEM</div>
@@ -397,7 +426,6 @@
                 </td>
                 <td>
                     <div class="card">
-                        <!-- TAMBAHAN FOTO 4 -->
                         <div class="card-image-container">
                             <img src="https://via.placeholder.com/400x250/0284c7/ffffff?text=Foto+Kepiting+Bakau" alt="Biota Mangrove" class="card-image">
                             <div class="image-caption">Kepiting Bakau Super & Keanekaragaman Hayati</div>
@@ -421,7 +449,6 @@
             <tr>
                 <td>
                     <div class="card">
-                        <!-- TAMBAHAN FOTO 5 -->
                         <div class="card-image-container">
                             <img src="https://via.placeholder.com/400x250/0284c7/ffffff?text=Foto+Batu+Karang+2+Lubang" alt="Situs Batu Karang 2 Lubang" class="card-image">
                             <div class="image-caption">Situs Alam Batu Karang 2 Lubang</div>
@@ -438,7 +465,6 @@
                 </td>
                 <td>
                     <div class="card">
-                        <!-- TAMBAHAN FOTO 6 -->
                         <div class="card-image-container">
                             <img src="https://via.placeholder.com/400x250/0284c7/ffffff?text=Foto+Spot+Wisata+Geo-Budaya" alt="Wisata Geo Budaya" class="card-image">
                             <div class="image-caption">Pemandangan Lanskap Perairan Karang</div>
@@ -462,9 +488,8 @@
             <tr>
                 <td>
                     <div class="card">
-                        <!-- TAMBAHAN FOTO 7 -->
                         <div class="card-image-container">
-                            <img src="buah hitam1.jpg" class="card-image">
+                            <img src="buah hitam1.jpg" alt="Buah Hitam (Haplolobus sp.)" class="card-image">
                             <div class="image-caption">Buah Hitam (Haplolobus sp.) khas Teluk Wondama</div>
                         </div>
                         <div class="card-title">KOMODITAS ENDEMIK</div>
@@ -479,7 +504,6 @@
                 </td>
                 <td>
                     <div class="card">
-                        <!-- TAMBAHAN FOTO 8 -->
                         <div class="card-image-container">
                             <img src="perikanan.jpg" alt="Hasil Laut Melimpah" class="card-image">
                             <div class="image-caption">Hasil Perikanan Lestari Melalui Sasi Adat</div>
@@ -503,7 +527,6 @@
             <tr>
                 <td>
                     <div class="card">
-                        <!-- TAMBAHAN FOTO 9 -->
                         <div class="card-image-container">
                             <img src="batu jodoh.jpg" alt="Situs Batu Jodoh" class="card-image">
                             <div class="image-caption">Situs Budaya Batu Jodoh di Pulau Yop</div>
@@ -520,7 +543,6 @@
                 </td>
                 <td>
                     <div class="card">
-                        <!-- TAMBAHAN FOTO 10 -->
                         <div class="card-image-container">
                             <img src="https://via.placeholder.com/400x250/0284c7/ffffff?text=Foto+Suasana+Hutan+Batu+Jodoh" alt="Suasana Hutan Batu Jodoh" class="card-image">
                             <div class="image-caption">Suasana Hutan Alami di Sekitar Batu Jodoh</div>
@@ -556,5 +578,59 @@
         </div>
     </div>
 
+    <!-- ELEMEN MODAL / LIGHTBOX UNTUK FOTO FULLSCREEN -->
+    <div id="imageModal" class="modal">
+        <span class="close-btn">&times;</span>
+        <img class="modal-content" id="fullImage" alt="Full Image View">
+        <div class="modal-caption" id="modalCaption"></div>
+    </div>
+
+    <!-- SCRIPT JAVASCRIPT UNTUK MEMBUKA FOTO FULLSCREEN -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('imageModal');
+            const fullImage = document.getElementById('fullImage');
+            const modalCaption = document.getElementById('modalCaption');
+            const closeBtn = document.querySelector('.close-btn');
+            const images = document.querySelectorAll('.card-image');
+
+            // Klik gambar untuk buka modal full screen
+            images.forEach(img => {
+                img.addEventListener('click', function() {
+                    modal.classList.add('show');
+                    fullImage.src = this.src;
+                    
+                    // Mengambil teks dari image-caption jika ada, atau menggunakan alt text
+                    const captionContainer = this.nextElementSibling;
+                    if (captionContainer && captionContainer.classList.contains('image-caption') && captionContainer.innerText.trim() !== '') {
+                        modalCaption.innerText = captionContainer.innerText;
+                    } else {
+                        modalCaption.innerText = this.alt || '';
+                    }
+                });
+            });
+
+            // Klik tombol (X) untuk menutup
+            closeBtn.addEventListener('click', closeModal);
+
+            // Klik area hitam luar gambar untuk menutup
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            // Tekan tombol ESC pada keyboard untuk menutup modal
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && modal.classList.contains('show')) {
+                    closeModal();
+                }
+            });
+
+            function closeModal() {
+                modal.classList.remove('show');
+            }
+        });
+    </script>
 </body>
 </html>
