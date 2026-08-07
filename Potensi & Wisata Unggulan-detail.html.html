@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Potensi & Wisata Unggulan - Dokumen Pendamping Profil Kampung Yopmeos</title>
+    <style>
+        /* Pengaturan Halaman Cetak / PDF */
+        @page {
+            size: A4;
+            margin: 14mm 15mm 15mm 15mm;
+            background-color: #f4f7fa;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #1e293b;
+            margin: 0;
+            padding: 0;
+            font-size: 9.5pt;
+            line-height: 1.5;
+            background-color: #f4f7fa;
+        }
+
+        /* Container Navigasi Tombol Kembali - Mentok di Kiri Layar */
+        .navigation-bar {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            z-index: 1000;
+        }
+
+        /* Tombol Kembali ke Halaman Utama */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #ffffff;
+            color: #0284c7; /* DIUBAH: Biru Teks Tombol */
+            border: 1px solid #bae6fd; /* DIUBAH: Border Tombol lebih terang sesuai #0284c7 */
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 9pt;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease-in-out;
+        }
+
+        .btn-back:hover {
+            background-color: #0284c7; /* DIUBAH: Background Hover */
+            color: #ffffff;
+            border-color: #0284c7; /* DIUBAH: Border Hover */
+            box-shadow: 0 4px 6px rgba(2, 132, 199, 0.2); /* DIUBAH: Shadow Hover */
+            transform: translateY(-1px);
+        }
+
+        /* Container Pembungkus Dokumen Utama */
+        .document-wrapper {
+            max-width: 900px;
+            margin: 60px auto 20px auto;
+            padding: 0 15px;
+        }
+
+        /* Top Header Container */
+        .header-card {
+            /* DIUBAH: Gradient menggunakan variasi #0284c7 */
+            background: linear-gradient(135deg, #075985 0%, #0284c7 100%);
+            color: #ffffff;
+            padding: 18px 22px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-title {
+            font-size: 13pt;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            margin: 0 0 4px 0;
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+
+        .header-subtitle {
+            font-size: 10.5pt;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+            color: #e0f2fe; /* DIUBAH: Subtitle teks lebih terang */
+        }
+
+        .header-meta {
+            font-size: 8.5pt;
+            color: #f0f9ff; /* DIUBAH: Meta teks lebih terang */
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
+            padding-top: 8px;
+            margin-top: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        /* Intro Box */
+        .intro-box {
+            background-color: #ffffff;
+            border-left: 4px solid #0284c7; /* DIUBAH: Border Kiri */
+            padding: 10px 14px;
+            font-size: 8.5pt;
+            color: #334155;
+            margin-bottom: 14px;
+            border-radius: 0 6px 6px 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Section Headings */
+        .section-header {
+            background-color: #0284c7; /* DIUBAH: Background Header Seksi */
+            color: #ffffff;
+            font-size: 9.5pt;
+            font-weight: 700;
+            padding: 7px 12px;
+            border-radius: 5px;
+            margin-top: 14px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        /* Layout Tables Dua Kolom */
+        .two-col-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 10px 0;
+            margin-left: -10px;
+            margin-right: -10px;
+            margin-bottom: 10px;
+        }
+
+        .two-col-table td {
+            vertical-align: top;
+            width: 50%;
+            padding: 0;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-top: 3px solid #0284c7; /* DIUBAH: Border Atas Card */
+            border-radius: 6px;
+            padding: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+            height: 100%;
+        }
+
+        .card-title {
+            font-size: 9.5pt;
+            font-weight: 700;
+            color: #0f172a;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 5px;
+            margin-top: 0;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-subtitle {
+            font-size: 8.5pt;
+            font-weight: 700;
+            color: #0284c7; /* DIUBAH: Subtitle Card */
+            margin-bottom: 8px;
+        }
+
+        /* Key-Value Styles */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            font-size: 8.5pt;
+        }
+
+        .info-table td {
+            padding: 5px 6px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .info-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 700;
+            color: #075985; /* DIUBAH: Label teks (biru lebih tua dari #0284c7) */
+            width: 40%;
+        }
+
+        /* Lists */
+        ul {
+            margin: 0;
+            padding-left: 16px;
+            font-size: 8.5pt;
+        }
+
+        li {
+            margin-bottom: 5px;
+            color: #334155;
+        }
+
+        /* Callout Box */
+        .callout-box {
+            background-color: #f0f9ff; /* DIUBAH: BG sangat terang dari #0284c7 */
+            border: 1px solid #bae6fd; /* DIUBAH: Border terang */
+            border-left: 4px solid #0284c7; /* DIUBAH: Border aksen */
+            border-radius: 6px;
+            padding: 10px 14px;
+            margin-top: 10px;
+            margin-bottom: 12px;
+        }
+
+        .callout-title {
+            font-size: 9pt;
+            font-weight: 700;
+            color: #075985; /* DIUBAH: Judul Callout */
+            margin-top: 0;
+            margin-bottom: 4px;
+        }
+
+        .callout-text {
+            font-size: 8.5pt;
+            color: #1e293b;
+            margin: 0;
+            line-height: 1.45;
+        }
+
+        /* ======================================= */
+        /* TAMBAHAN STYLING UNTUK GAMBAR / FOTO   */
+        /* ======================================= */
+        .card-image-container {
+            width: 100%;
+            margin-bottom: 10px;
+            overflow: hidden;
+            border-radius: 4px;
+            border: 1px solid #e2e8f0;
+            background-color: #f8fafc;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .card-image-container:hover .card-image {
+            transform: scale(1.03);
+        }
+
+        .image-caption {
+            font-size: 7.5pt;
+            color: #64748b;
+            font-style: italic;
+            text-align: center;
+            padding: 4px;
+            background-color: #f1f5f9;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 16px;
+            border-top: 1px solid #cbd5e1;
+            padding-top: 8px;
+            font-size: 7.5pt;
+            color: #64748b;
+            width: 100%;
+        }
+
+        .footer-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .footer-table td {
+            padding: 0;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        /* Sembunyikan Tombol Kembali & Sesuaikan Margin Saat Dicetak / Export PDF */
+        @media print {
+            .navigation-bar {
+                display: none !important;
+            }
+            .document-wrapper {
+                margin: 0 !important;
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+            .card-image {
+                height: 120px; /* Menyesuaikan tinggi foto saat cetak agar tetap rapi */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi Tombol Kembali (Posisi Mentok Kiri Atas) -->
+    <div class="navigation-bar">
+        <a href="index.html#potensi" class="btn-back">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Kembali ke Halaman Utama
+        </a>
+    </div>
+
+    <div class="document-wrapper">
+        <!-- Header Section -->
+        <div class="header-card">
+            <div class="header-title">DOKUMEN PENDAMPING PROFIL KAMPUNG YOPMEOS</div>
+            <div class="header-subtitle">Potensi & Wisata Unggulan Kampung Yopmeos</div>
+            <div class="header-meta">
+                Distrik Windesi, Kabupaten Teluk Wondama, Papua Barat &mdash; KKN 29 Universitas Papua (2026)
+            </div>
+        </div>
+
+        <!-- Intro Box -->
+        <div class="intro-box">
+            <strong>Pengantar Dokumen:</strong> Dokumen ini menguraikan secara komprehensif kekayaan potensi alam, ekowisata bahari, situs geo-budaya, serta komoditas unggulan lokal yang dimiliki Kampung Yopmeos untuk mendukung pengembangan ekonomi dan konservasi berbasis masyarakat.
+        </div>
+
+        <!-- 01. WISATA BAHARI & SEJARAH -->
+        <div class="section-header">01. WISATA BAHARI & SEJARAH: PULAU YOP & PULAU DUA</div>
+        
+        <table class="two-col-table">
+            <tr>
+                <td>
+                    <div class="card">
+                        <!-- TAMBAHAN FOTO 1 -->
+                        <div class="card-image-container">
+                            <img src="tugu.jpg" alt="TUGU PENDARATAN" class="card-image">
+                            <div class="image-caption"></div>
+                        </div>
+                        <div class="card-title">PESONA ALAM & SEJARAH</div>
+                        <div class="card-subtitle">TUGU PENDARATAN INJIL
+                            KAMPUNG YOPMEOS</div>
+                        <p style="font-size: 8.5pt; margin-top: 0; margin-bottom: 8px; color: #334155;">
+                            Di tempat ini, terang Injil mulai dikenal, menumbuhkan iman, kasih, dan persaudaraan yang terus diwariskan dari generasi ke generasi.
+                        </p>
+                    </div>
+                </td>
+                <td>
+                    <div class="card">
+                        <!-- TAMBAHAN FOTO 2 -->
+                        <div class="card-image-container">
+                            <img src="https://via.placeholder.com/400x250/0284c7/ffffff?text=Foto+Terumbu+Karang" alt="Terumbu Karang & Snorkeling" class="card-image">
+                            <div class="image-caption">Keindahan Terumbu Karang & Spot Snorkeling</div>
+                        </div>
+                        <div class="card-title">KEUNGGULAN UTAMA</div>
+                        <div class="card-subtitle">Daya Tarik & Potensi Development</div>
+                        <ul>
+                            <li><strong>Snorkeling & Diving:</strong> Perairan tenang dengan kejernihan tinggi untuk menikmati pemandangan terumbu karang.</li>
+                            <li><strong>Situs Sejarah:</strong> Keberadaan Sumur Tua peninggalan leluhur di Pulau Dua.</li>
+                            <li><strong>Potensi Resort Eco-Tourism:</strong> Hamparan pasir putih alami yang potensial untuk pengembangan sarana wisata ramah lingkungan.</li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+        <!-- 02. KONSERVASI & EKOWISATA -->
+        <div class="section-header">02. KONSERVASI & EKOWISATA: EKOSISTEM SABUK HIJAU MANGROVE</div>
+        
+        <table class="two-col-table">
+            <tr>
+                <td>
+                    <div class="card">
+                        <!-- TAMBAHAN FOTO 3 -->
+                        <div class="card-image-container">
+                            <img src="mangrouv.jpg" class="card-image">
+                            <div class="image-caption">Ekosistem Sabuk Hijau Hutan Mangrove Alami</div>
+                        </div>
+                        <div class="card-title">PERAN EKOSISTEM</div>
+                        <div class="card-subtitle">Benteng Alam & Habitat Biota</div>
+                        <p style="font-size: 8.5pt; margin-top: 0; margin-bottom: 8px; color: #334155;">
+                            Kampung Yopmeos dikelilingi oleh hutan mangrove alami yang sangat lebat dan lestari. Ekosistem ini berfungsi sebagai benteng perlindungan alami (<em>sabuk abrasi pantai</em>) dari gelombang laut, sekaligus tempat berkembang biak (<em>spawning ground</em>) bagi udang, ikan, dan Kepiting Bakau.
+                        </p>
+                        <p style="font-size: 8.5pt; margin-top: 0; margin-bottom: 0; color: #334155;">
+                            Potensi mangrove ini diarahkan menjadi destinasi <strong>Ekowisata Edukasi</strong> melalui jalur pemantauan (<em>tracking boardwalk</em>), pengamatan burung pesisir, serta lokasi studi konservasi lingkungan.
+                        </p>
+                    </div>
+                </td>
+                <td>
+                    <div class="card">
+                        <!-- TAMBAHAN FOTO 4 -->
+                        <div class="card-image-container">
+                            <img src="https://via.placeholder.com/400x250/0284c7/ffffff?text=Foto+Kepiting+Bakau" alt="Biota Mangrove" class="card-image">
+                            <div class="image-caption">Kepiting Bakau Super & Keanekaragaman Hayati</div>
+                        </div>
+                        <div class="card-title">FUNGSI & MANFAAT</div>
+                        <div class="card-subtitle">Manfaat Lingkungan & Ekonomi</div>
+                        <ul>
+                            <li><strong>Pelindung Pesisir:</strong> Mencegah erosi dan efektif menyerap emisi karbon.</li>
+                            <li><strong>Komoditas Ekonomi:</strong> Habitat alami Kepiting Bakau super yang bernilai ekonomis tinggi.</li>
+                            <li><strong>Ekowisata Edukatif:</strong> Wadah penelitian keanekaragaman hayati pesisir Papua Barat.</li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+        <!-- 03. SITUS GEO-BUDAYA -->
+        <div class="section-header">03. SITUS GEO-BUDAYA: BATU KARANG 2 LUBANG</div>
+
+        <table class="two-col-table">
+            <tr>
+                <td>
+                    <div class="card">
+                        <!-- TAMBAHAN FOTO 5 -->
+                        <div class="card-image-container">
+                            <img src="https://via.placeholder.com/400x250/0284c7/ffffff?text=Foto+Batu+Karang+2+Lubang" alt="Situs Batu Karang 2 Lubang" class="card-image">
+                            <div class="image-caption">Situs Alam Batu Karang 2 Lubang</div>
+                        </div>
+                        <div class="card-title">NILAI BUDAYA & NARRATIVE</div>
+                        <div class="card-subtitle">Tradisi & Kearifan Lokal</div>
+                        <p style="font-size: 8.5pt; margin-top: 0; margin-bottom: 8px; color: #334155;">
+                            Batu Karang 2 Lubang adalah formasi batu karang unik yang berlokasi di kawasan Pulau Inti. Situs alam ini sarat akan cerita rakyat, nilai sejarah, serta budaya tradisi lokal yang terus dipelihara oleh Suku Wamesa dan Suku Wondama.
+                        </p>
+                        <p style="font-size: 8.5pt; margin-top: 0; margin-bottom: 0; color: #334155;">
+                            Menurut tradisi masyarakat setempat, pengunjung dapat melakukan kearifan lokal berupa melempar batu kecil ke dalam lubang karang sembari memohon doa kebaikan. Jika batu berhasil masuk, dipercaya niat baik tersebut akan membawa berkah.
+                        </p>
+                    </div>
+                </td>
+                <td>
+                    <div class="card">
+                        <!-- TAMBAHAN FOTO 6 -->
+                        <div class="card-image-container">
+                            <img src="https://via.placeholder.com/400x250/0284c7/ffffff?text=Foto+Spot+Wisata+Geo-Budaya" alt="Wisata Geo Budaya" class="card-image">
+                            <div class="image-caption">Pemandangan Lanskap Perairan Karang</div>
+                        </div>
+                        <div class="card-title">KEUNIKAN WISATA</div>
+                        <div class="card-subtitle">Daya Tarik Ikonik</div>
+                        <ul>
+                            <li><strong>Fenomena Geologi Alami:</strong> Dua lubang karang simetris yang terbentuk alami oleh terpaan ombak laut.</li>
+                            <li><strong>Pengalaman Tradisi:</strong> Memadukan lanskap keindahan perairan laut dengan kearifan lokal.</li>
+                            <li><strong>Spot Foto Ikonik:</strong> Lokasi favorit bagi para pengunjung untuk mengabadikan momen perjalanan.</li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+        <!-- 04. EKONOMI & KOMODITAS KHAS -->
+        <div class="section-header">04. EKONOMI & KOMODITAS KHAS: BUAH HITAM & HASIL LAUT MELIMPAH</div>
+
+        <table class="two-col-table">
+            <tr>
+                <td>
+                    <div class="card">
+                        <!-- TAMBAHAN FOTO 7 -->
+                        <div class="card-image-container">
+                            <img src="buah hitam1.jpg" class="card-image">
+                            <div class="image-caption">Buah Hitam (Haplolobus sp.) khas Teluk Wondama</div>
+                        </div>
+                        <div class="card-title">KOMODITAS ENDEMIK</div>
+                        <div class="card-subtitle">Buah Hitam & Perikanan Lestari</div>
+                        <p style="font-size: 8.5pt; margin-top: 0; margin-bottom: 8px; color: #334155;">
+                            Selain daya tarik bahari, Kampung Yopmeos memiliki komoditas tanaman khas yaitu <strong>Buah Hitam</strong> (<em>Haplolobus sp.</em>), tumbuhan endemik Teluk Wondama kaya lemak baik yang diolah menjadi santapan bergizi tinggi.
+                        </p>
+                        <p style="font-size: 8.5pt; margin-top: 0; margin-bottom: 0; color: #334155;">
+                            Di sektor perikanan, berkat penerapan aturan <strong>Sasi Adat</strong> (sistem periode larangan tangkap untuk regenerasi biota laut), kualitas dan keberlanjutan hasil tangkapan seperti teripang, lobster, dan ikan segar selalu terjaga dengan mutu terbaik.
+                        </p>
+                    </div>
+                </td>
+                <td>
+                    <div class="card">
+                        <!-- TAMBAHAN FOTO 8 -->
+                        <div class="card-image-container">
+                            <img src="perikanan.jpg" alt="Hasil Laut Melimpah" class="card-image">
+                            <div class="image-caption">Hasil Perikanan Lestari Melalui Sasi Adat</div>
+                        </div>
+                        <div class="card-title">PEMBERDAYAAN UMKM</div>
+                        <div class="card-subtitle">Rencana Strategis Produk Unggulan</div>
+                        <ul>
+                            <li><strong>Pengolahan Buah Hitam:</strong> Inovasi produk olahan turunan khas Teluk Wondama.</li>
+                            <li><strong>Optimalisasi Nelayan:</strong> Penguatan Koperasi Nelayan & Koperasi Merah Putih untuk perluasan pasar.</li>
+                            <li><strong>Sertifikasi & Pendampingan:</strong> Kolaborasi bersama akademisi UNIPA dan Pemkam Yopmeos.</li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+        <!-- 05. WISATA BUDAYA & ALAM: BATU JODOH -->
+        <div class="section-header">05. WISATA BUDAYA & ALAM: BATU JODOH</div>
+
+        <table class="two-col-table">
+            <tr>
+                <td>
+                    <div class="card">
+                        <!-- TAMBAHAN FOTO 9 -->
+                        <div class="card-image-container">
+                            <img src="batu jodoh.jpg" alt="Situs Batu Jodoh" class="card-image">
+                            <div class="image-caption">Situs Budaya Batu Jodoh di Pulau Yop</div>
+                        </div>
+                        <div class="card-title">NILAI BUDAYA & KEPERCAYAAN</div>
+                        <div class="card-subtitle">Kearifan Lokal & Doa</div>
+                        <p style="font-size: 8.5pt; margin-top: 0; margin-bottom: 8px; color: #334155;">
+                            Batu Jodoh merupakan salah satu destinasi wisata alam yang berada di tengah hutan Pulau Yop, Kampung Yopmeos, Distrik Windesi, Kabupaten Teluk Wondama[cite: 1]. Destinasi ini dikenal oleh masyarakat sebagai tempat yang memiliki nilai budaya dan cerita turun-temurun yang masih dipercaya hingga saat ini[cite: 1].
+                        </p>
+                        <p style="font-size: 8.5pt; margin-top: 0; margin-bottom: 0; color: #334155;">
+                            Menurut kepercayaan masyarakat setempat, Batu Jodoh merupakan tempat yang diyakini dapat mengabulkan harapan atau keinginan bagi setiap orang yang datang dengan niat baik dan memanjatkan doa[cite: 1]. Kepercayaan tersebut telah menjadi bagian dari kearifan lokal yang diwariskan dari generasi ke generasi serta menjadi daya tarik tersendiri bagi wisatawan yang berkunjung[cite: 1].
+                        </p>
+                    </div>
+                </td>
+                <td>
+                    <div class="card">
+                        <!-- TAMBAHAN FOTO 10 -->
+                        <div class="card-image-container">
+                            <img src="https://via.placeholder.com/400x250/0284c7/ffffff?text=Foto+Suasana+Hutan+Batu+Jodoh" alt="Suasana Hutan Batu Jodoh" class="card-image">
+                            <div class="image-caption">Suasana Hutan Alami di Sekitar Batu Jodoh</div>
+                        </div>
+                        <div class="card-title">POTENSI & DAYA TARIK</div>
+                        <div class="card-subtitle">Keindahan Alam & Kelestarian Adat</div>
+                        <p style="font-size: 8.5pt; margin-top: 0; margin-bottom: 8px; color: #334155;">
+                            Selain memiliki nilai budaya, Batu Jodoh juga menawarkan suasana hutan yang masih alami, udara yang sejuk, serta keindahan alam yang memberikan pengalaman wisata yang unik[cite: 1].
+                        </p>
+                        <p style="font-size: 8.5pt; margin-top: 0; margin-bottom: 0; color: #334155;">
+                            Potensi ini menjadikan Batu Jodoh sebagai salah satu aset wisata unggulan Kampung Yopmeos yang layak dikembangkan dengan tetap menjaga kelestarian alam dan menghormati nilai-nilai adat yang berlaku[cite: 1].
+                        </p>
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+        <div class="callout-box">
+            <div class="callout-title">Nilai Strategis Potensi Kampung Yopmeos</div>
+            <p class="callout-text">
+                 Integrasi antara keindahan bahari, konservasi hutan mangrove, situs sejarah geo-budaya, keberadaan Batu Jodoh, serta penguatan komoditas lokal berbasis Sasi Adat menjadikan Kampung Yopmeos sebagai kawasan yang sangat potensial untuk dikembangkan sebagai pusat ekowisata berkelanjutan di Teluk Wondama[cite: 1].
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <table class="footer-table">
+                <tr>
+                    <td>Dokumen Profil Kampung Yopmeos &mdash; Disusun oleh Tim KKN 29 Universitas Papua & Pemkam Yopmeos (2026)</td>
+                    <td class="text-right">Kampung Yopmeos - Potensi & Wisata Unggulan</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>

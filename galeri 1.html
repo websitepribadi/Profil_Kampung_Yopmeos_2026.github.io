@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri KKN 29 UNIPA - Distrik Windesi</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS RESET & VARIABLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #1b5e20; /* Hijau Khas Papua/UNIPA */
+            --accent: #fbc02d;  /* Kuning */
+            --dark: #212121;
+            --light: #f5f5f5;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+  /* Tombol Kembali ke Halaman Utama */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #ffffff;
+            color: #0284c7; /* DIUBAH: Biru Teks Tombol */
+            border: 1px solid #bae6fd; /* DIUBAH: Border Tombol lebih terang sesuai #0284c7 */
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 9pt;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease-in-out;
+        }
+            .btn-back:hover {
+            background-color: #0284c7; /* DIUBAH: Background Hover */
+            color: #ffffff;
+            border-color: #0284c7; /* DIUBAH: Border Hover */
+            box-shadow: 0 4px 6px rgba(2, 132, 199, 0.2); /* DIUBAH: Shadow Hover */
+            transform: translateY(-1px);
+        }
+
+
+        /* HEADER SECTION */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('KKN KELOMPOK 29 UNIPA.jpg') center/cover;
+            color: white;
+            text-align: center;
+            padding: 60px 10px;
+        }
+
+        .header-content h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .header-content h2 {
+            font-size: 1.2rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .header-content p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* FILTER BUTTONS */
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            padding: 8px 18px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* GALLERY GRID */
+        .gallery-grid {
+            display: grid;
+            justify-content: center;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 320px));
+            gap: 20px;
+        }
+
+        .gallery-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .img-wrapper {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-card:hover .img-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .card-info {
+            padding: 15px;
+        }
+
+        .card-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .card-info p {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .category-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            background: #e8f5e9;
+            color: #0284c7;
+            padding: 3px 10px;
+            border-radius: 12px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        /* MODAL / LIGHTBOX */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 800px;
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+        }
+
+        .modal-text {
+            padding: 20px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            text-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #0284c7;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / IDENTITAS KKN -->
+    <header>
+        <div class="header-content">
+            <h1>GALERI DOKUMENTASI</h1>
+            <h2>KKN KELOMPOK 29 UNIPA</h2>
+            <p><i class="fa-solid fa-location-dot"></i> Distrik Windesi, Kabupaten Teluk Wondama, Papua Barat</p>
+        </div>
+    </header>
+
+<br>
+    <!-- Navigasi Tombol Kembali (Posisi Mentok Kiri Atas) -->
+    <div class="navigation-bar">
+        <a href="index.html#potensi" class="btn-back">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Kembali ke Halaman Utama
+        </a>
+    </div>
+</br>
+
+        <!-- Grid Galeri Foto -->
+        <div class="gallery-grid" id="galleryGrid">
+
+            <!-- Item 1 -->
+            <div class="gallery-card" data-category="kesehatan" onclick="openModal('kesehatan.jpg', 'PEMERIKSAAN KESEHATAN MASYARAKAT', 'Kesehatan', 'Kegiatan pemeliharaan kesehatan tubuh.')">
+                <div class="img-wrapper">
+                    <img src="kesehatan.jpg" alt="Foto Kegiatan">
+                </div>
+                <div class="card-info">
+                    <h3>PEMERIKSAAN KESEHATAN MASYARAKAT</h3>
+                    <span class="category-tag">kesehatan</span>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="gallery-card" data-category="sosial" onclick="openModal('pembersihan.jpg', 'PEMBERSIHAN PENAMPUNGAN AIR', 'Sosial', 'Kegiatan pembersihan penampungan air bersama masyarakat Kampung Yopmeos.')">
+                <div class="img-wrapper">
+                    <img src="pembersihan.jpg" alt="Foto Kegiatan">
+                </div>
+                <div class="card-info">
+                    <h3>PEMBERSIHAN PENAMPUNGAN AIR</h3>
+                    <span class="category-tag">Sosial</span>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="gallery-card" data-category="lingkungan" onclick="openModal('https://picsum.photos/800/500?random=3', 'Pembersihan Pesisir Pantai', 'Lingkungan', 'Aksi pembersihan sampah plastik di sepanjang garis pantai Distrik Windesi.')">
+                <div class="img-wrapper">
+                    <img src="https://picsum.photos/400/300?random=3" alt="Foto Kegiatan">
+                </div>
+                <div class="card-info">
+                    <h3>Pembersihan Pesisir Pantai</h3>
+                    <p>Aksi gotong royong membersihkan sampah pantai.</p>
+                    <span class="category-tag">Lingkungan</span>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="gallery-card" data-category="sosial" onclick="openModal('https://picsum.photos/800/500?random=4', 'Kunjungan Tokoh Adat', 'Sosial', 'Silaturahmi dan koordinasi program kerja bersama tokoh adat setempat.')">
+                <div class="img-wrapper">
+                    <img src="https://picsum.photos/400/300?random=4" alt="Foto Kegiatan">
+                </div>
+                <div class="card-info">
+                    <h3>Silaturahmi Tokoh Adat</h3>
+                    <p>Koordinasi program kerja bersama sesepuh kampung.</p>
+                    <span class="category-tag">Sosial</span>
+                </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="gallery-card" data-category="pendidikan" onclick="openModal('https://picsum.photos/800/500?random=5', 'Pelatihan Komputer Dasar', 'Pendidikan', 'Mengenalkan penggunaan perangkat komputer dasar untuk pemuda setempat.')">
+                <div class="img-wrapper">
+                    <img src="https://picsum.photos/400/300?random=5" alt="Foto Kegiatan">
+                </div>
+                <div class="card-info">
+                    <h3>Pelatihan Komputer</h3>
+                    <p>Pengenalan teknologi untuk pemuda lokal.</p>
+                    <span class="category-tag">Pendidikan</span>
+                </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="gallery-card" data-category="lingkungan" onclick="openModal('https://picsum.photos/800/500?random=6', 'Penanaman Pohon', 'Lingkungan', 'Penanaman bibit pohon bersama perangkat distrik untuk penghijauan.')">
+                <div class="img-wrapper">
+                    <img src="https://picsum.photos/400/300?random=6" alt="Foto Kegiatan">
+                </div>
+                <div class="card-info">
+                    <h3>Penanaman Pohon</h3>
+                    <p>Penghijauan area sekitar pemukiman warga.</p>
+                    <span class="category-tag">Lingkungan</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MODAL POPUP -->
+    <div class="modal" id="imageModal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <img id="modalImg" src="" alt="Detail Gambar">
+            <div class="modal-text">
+                <h3 id="modalTitle">Judul</h3>
+                <span class="category-tag" id="modalCategory" style="margin-bottom: 10px;">Kategori</span>
+                <p id="modalDesc" style="margin-top: 10px;">Deskripsi kegiatan lengkap akan muncul di sini.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Mahasiswa KKN Kelompok 29 - Universitas Papua (UNIPA)</p>
+        <p>Distrik Windesi, Teluk Wondama, Papua Barat</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Fitur Filter Foto
+        function filterGallery(category) {
+            const cards = document.querySelectorAll('.gallery-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            // Ubah button aktif
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Tampilkan/Sembunyikan Card
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Fitur Modal (Lightbox Popup)
+        function openModal(imgSrc, title, category, desc) {
+            document.getElementById('modalImg').src = imgSrc;
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalCategory').innerText = category;
+            document.getElementById('modalDesc').innerText = desc;
+            document.getElementById('imageModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dokumen Pendamping Profil Kampung Yopmeos - Halaman II</title>
+    <style>
+        /* Pengaturan Halaman Cetak / PDF */
+        @page {
+            size: A4;
+            margin: 14mm 15mm 15mm 15mm;
+            background-color: #f4f7fa;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #1e293b;
+            margin: 0;
+            padding: 0;
+            font-size: 9.5pt;
+            line-height: 1.5;
+            background-color: #f4f7fa;
+        }
+
+        /* Container Navigasi Tombol Kembali - Mentok di Kiri Layar */
+        .navigation-bar {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            z-index: 1000;
+        }
+
+        /* Tombol Kembali ke Halaman Utama */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #ffffff;
+            color: #0284c7; /* DIUBAH: Biru Teks Tombol */
+            border: 1px solid #bae6fd; /* DIUBAH: Border Tombol lebih terang sesuai #0284c7 */
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 9pt;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease-in-out;
+        }
+
+        .btn-back:hover {
+            background-color: #0284c7; /* DIUBAH: Background Hover */
+            color: #ffffff;
+            border-color: #0284c7; /* DIUBAH: Border Hover */
+            box-shadow: 0 4px 6px rgba(2, 132, 199, 0.2); /* DIUBAH: Shadow Hover */
+            transform: translateY(-1px);
+        }
+
+        /* Container Pembungkus Dokumen Utama */
+        .document-wrapper {
+            max-width: 900px;
+            margin: 60px auto 20px auto;
+            padding: 0 15px;
+        }
+
+        /* Top Header Container */
+        .header-card {
+            /* DIUBAH: Gradient menggunakan variasi #0284c7 */
+            background: linear-gradient(135deg, #075985 0%, #0284c7 100%);
+            color: #ffffff;
+            padding: 18px 22px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-title {
+            font-size: 13pt;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            margin: 0 0 4px 0;
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+
+        .header-subtitle {
+            font-size: 10.5pt;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+            color: #e0f2fe; /* DIUBAH: Subtitle teks lebih terang */
+        }
+
+        .header-meta {
+            font-size: 8.5pt;
+            color: #f0f9ff; /* DIUBAH: Meta teks lebih terang */
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
+            padding-top: 8px;
+            margin-top: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        /* Intro Box */
+        .intro-box {
+            background-color: #ffffff;
+            border-left: 4px solid #0284c7; /* DIUBAH: Border Kiri */
+            padding: 10px 14px;
+            font-size: 8.5pt;
+            color: #334155;
+            margin-bottom: 14px;
+            border-radius: 0 6px 6px 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Section Headings */
+        .section-header {
+            background-color: #0284c7; /* DIUBAH: Background Header Seksi */
+            color: #ffffff;
+            font-size: 9.5pt;
+            font-weight: 700;
+            padding: 7px 12px;
+            border-radius: 5px;
+            margin-top: 14px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        /* Layout Tables Dua Kolom */
+        .two-col-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 10px 0;
+            margin-left: -10px;
+            margin-right: -10px;
+            margin-bottom: 10px;
+        }
+
+        .two-col-table td {
+            vertical-align: top;
+            width: 50%;
+            padding: 0;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-top: 3px solid #0284c7; /* DIUBAH: Border Atas Card */
+            border-radius: 6px;
+            padding: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+        }
+
+        .card-title {
+            font-size: 9.5pt;
+            font-weight: 700;
+            color: #0f172a;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 5px;
+            margin-top: 0;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-subtitle {
+            font-size: 8.5pt;
+            font-weight: 700;
+            color: #0284c7; /* DIUBAH: Subtitle Card */
+            margin-bottom: 8px;
+        }
+
+        /* Key-Value Styles */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            font-size: 8.5pt;
+        }
+
+        .info-table td {
+            padding: 5px 6px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .info-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 700;
+            color: #075985; /* DIUBAH: Label teks (biru lebih tua dari #0284c7) */
+            width: 40%;
+        }
+
+        /* Lists */
+        ul {
+            margin: 0;
+            padding-left: 16px;
+            font-size: 8.5pt;
+        }
+
+        li {
+            margin-bottom: 5px;
+            color: #334155;
+        }
+
+        /* Callout Box */
+        .callout-box {
+            background-color: #f0f9ff; /* DIUBAH: BG sangat terang dari #0284c7 */
+            border: 1px solid #bae6fd; /* DIUBAH: Border terang */
+            border-left: 4px solid #0284c7; /* DIUBAH: Border aksen */
+            border-radius: 6px;
+            padding: 10px 14px;
+            margin-top: 10px;
+            margin-bottom: 12px;
+        }
+
+        .callout-title {
+            font-size: 9pt;
+            font-weight: 700;
+            color: #075985; /* DIUBAH: Judul Callout */
+            margin-top: 0;
+            margin-bottom: 4px;
+        }
+
+        .callout-text {
+            font-size: 8.5pt;
+            color: #1e293b;
+            margin: 0;
+            line-height: 1.45;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 16px;
+            border-top: 1px solid #cbd5e1;
+            padding-top: 8px;
+            font-size: 7.5pt;
+            color: #64748b;
+            width: 100%;
+        }
+
+        .footer-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .footer-table td {
+            padding: 0;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        /* Sembunyikan Tombol Kembali & Sesuaikan Margin Saat Dicetak / Export PDF */
+        @media print {
+            .navigation-bar {
+                display: none !important;
+            }
+            .document-wrapper {
+                margin: 0 !important;
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi Tombol Kembali (Posisi Mentok Kiri Atas) -->
+    <div class="navigation-bar">
+        <a href="index.html" class="btn-back">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Kembali ke Halaman Utama
+        </a>
+    </div>
+
+    <div class="document-wrapper">
+        <!-- Header Section -->
+        <div class="header-card">
+            <div class="header-title">DOKUMEN PENDAMPING PROFIL KAMPUNG YOPMEOS</div>
+            <div class="header-subtitle">Halaman II: Rincian Warisan Leluhur & Adat Budaya</div>
+            <div class="header-meta">
+                Distrik Windesi, Kabupaten Teluk Wondama, Papua Barat &mdash; KKN 29 Universitas Papua (2026)
+            </div>
+        </div>
+
+        <!-- Intro Box -->
+        <div class="intro-box">
+            <strong>Pengantar Dokumen:</strong> Halaman ini disusun khusus sebagai kelanjutan dan pendalaman dari bagian Sejarah & Adat Budaya pada Profil Resmi Kampung Yopmeos. Dokumen ini menguraikan secara mendalam tiga pilar utama warisan leluhur yang menjaga identitas, kelestarian alam, dan keharmonisan sosial masyarakat adat Kampung Yopmeos.
+        </div>
+
+        <!-- 01. MASYARAKAT ADAT & ASAL-USUL SUKU -->
+        <div class="section-header">01. MASYARAKAT ADAT & ASAL-USUL SUKU</div>
+        
+        <table class="two-col-table">
+            <tr>
+                <td>
+                    <div class="card">
+                        <div class="card-title">SUKU & DEMOGRAFI ADAT</div>
+                        <div class="card-subtitle">Suku Wamesa & Suku Wondama</div>
+                        <p style="font-size: 8.5pt; margin-top: 0; margin-bottom: 8px; color: #334155;">
+                            Kampung Yopmeos dihuni secara turun-temurun oleh dua suku utama, yaitu <strong>Suku Wamesa</strong> dan <strong>Suku Wondama</strong>. Keberadaan kedua suku ini membentuk tatanan sosial yang kokoh berbasis sistem kekerabatan klan (klen/keret).
+                        </p>
+                        <p style="font-size: 8.5pt; margin-top: 0; margin-bottom: 8px; color: #334155;">
+                            Masing-masing keret memiliki hak ulayat atas wilayah darat maupun laut, yang diatur secara bijaksana melalui musyawarah adat untuk mencegah konflik antar-warga.
+                        </p>
+                        <table class="info-table">
+                            <tr>
+                                <td class="info-label">Suku Mayoritas</td>
+                                <td>Wamesa & Wondama</td>
+                            </tr>
+                            <tr>
+                                <td class="info-label">Bahasa Ibu</td>
+                                <td>Bahasa Wamesa / Wondama</td>
+                            </tr>
+                            <tr>
+                                <td class="info-label">Sistem Kekerabatan</td>
+                                <td>Patrilineal (Garis Keturunan Ayah)</td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+                <td>
+                    <div class="card">
+                        <div class="card-title">PELESTARIAN BAHASA</div>
+                        <div class="card-subtitle">Bahasa Daerah & Interaksi Sosial</div>
+                        <p style="font-size: 8.5pt; margin-top: 0; margin-bottom: 8px; color: #334155;">
+                            Dalam kehidupan sehari-hari, masyarakat Yopmeos menggunakan Bahasa Indonesia sebagai sarana komunikasi antarsuku dan kegiatan formal pemerintahan kampung.
+                        </p>
+                        <p style="font-size: 8.5pt; margin-top: 0; margin-bottom: 6px; color: #334155;">
+                            Namun demikian, Bahasa Daerah Wamesa/Wondama tetap dipertahankan dan dituturkan aktif dalam ranah-ranah vital:
+                        </p>
+                        <ul>
+                            <li>Upacara ritual adat dan penyelesaian sengketa wilayah.</li>
+                            <li>Prosesi peminangan (mas kawin) dan pesta adat.</li>
+                            <li>Pendidikan karakter anak-anak oleh para tetua adat di rumah-rumah keret.</li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+        <!-- 02. KEARIFAN LOKAL: SISTEM SASI ADAT -->
+        <div class="section-header">02. KEARIFAN LOKAL: SISTEM SASI ADAT</div>
+        
+        <p style="font-size: 8.5pt; margin-top: 0; margin-bottom: 8px; color: #334155;">
+            <strong>Sasi Adat</strong> merupakan tradisi hukum adat pesisir yang paling dihormati di Yopmeos. Sasi adalah bentuk konservasi tradisional berupa larangan mengambil hasil alam tertentu—baik laut maupun hutan—dalam tenggat waktu yang disepakati (biasanya 6 bulan hingga 2 tahun).
+        </p>
+
+        <table class="two-col-table">
+            <tr>
+                <td>
+                    <div class="card">
+                        <div class="card-title">MEKANISME KONSERVASI</div>
+                        <div class="card-subtitle">Prinsip & Larangan Sasi</div>
+                        <p style="font-size: 8.5pt; margin-top: 0; margin-bottom: 6px; color: #334155;">
+                            Sasi bertujuan memberi kesempatan bagi ekosistem laut (seperti teripang, lola, lobster, dan ikan) serta biota hutan untuk beregenerasi dan berkembang biak tanpa gangguan aktivitas manusia.
+                        </p>
+                        <ul>
+                            <li><strong>Tutup Sasi:</strong> Ritual adat pembacaan doa dan pemasangan tanda sasi (janur kuning/daun kelapa) di areal perairan atau hutan ulayat.</li>
+                            <li><strong>Buka Sasi:</strong> Pesta panen bersama setelah masa pemulihan ekosistem selesai, di mana hasilnya dimanfaatkan untuk kesejahteraan warga dan Kas Kampung.</li>
+                        </ul>
+                    </div>
+                </td>
+                <td>
+                    <div class="card">
+                        <div class="card-title">SANKSI & NILAI</div>
+                        <div class="card-subtitle">Penegakan Hukum Adat</div>
+                        <p style="font-size: 8.5pt; margin-top: 0; margin-bottom: 6px; color: #334155;">
+                            Pelanggaran terhadap aturan Sasi Adat dikenakan sanksi tegas yang disepakati oleh Lembaga Adat dan Pemerintah Kampung:
+                        </p>
+                        <table class="info-table">
+                            <tr>
+                                <td class="info-label">Sanksi Sosial</td>
+                                <td>Teguran terbuka & kerja sosial kampung</td>
+                            </tr>
+                            <tr>
+                                <td class="info-label">Sanksi Adat</td>
+                                <td>Denda barang adat / ganti rugi materiil</td>
+                            </tr>
+                            <tr>
+                                <td class="info-label">Sanksi Spiritual</td>
+                                <td>Kepercayaan akan teguran alam / leluhur</td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+        <div class="callout-box">
+            <div class="callout-title">Nilai Ekologis Sasi Adat bagi Yopmeos</div>
+            <p class="callout-text">
+                Sasi Adat bukan sekadar tradisi kuno, melainkan instrumen keberlanjutan ekonomi pesisir modern. Dengan adanya Sasi, kualitas dan ukuran tangkapan laut warga Yopmeos tetap bernilai tinggi di pasaran, sekaligus menjaga ekosistem terumbu karang dan mangrove Teluk Wondama tetap lestari.
+            </p>
+        </div>
+
+        <!-- 03. SENI & TRADISI PERTUNJUKAN: TARI BALENGGANG -->
+        <div class="section-header">03. SENI & TRADISI PERTUNJUKAN: TARI BALENGGANG</div>
+
+        <table class="two-col-table">
+            <tr>
+                <td>
+                    <div class="card">
+                        <div class="card-title">SENI TARI PEMBUKA</div>
+                        <div class="card-subtitle">Filosofi Tari Balenggang</div>
+                        <p style="font-size: 8.5pt; margin-top: 0; margin-bottom: 8px; color: #334155;">
+                            <strong>Tari Balenggang</strong> adalah tarian tradisional khas pesisir Teluk Wondama yang dipentaskan oleh putra-putri Yopmeos. Gerakan tarian ini gemulai namun tegas, mengisahkan keharmonisan antara manusia, gelombang laut, dan keindahan alam kepulauan.
+                        </p>
+                        <p style="font-size: 8.5pt; margin-top: 0; margin-bottom: 0; color: #334155;">
+                            Tarian ini mengekspresikan rasa syukur kepada Sang Pencipta atas kelimpahan hasil laut serta simbol keterbukaan masyarakat Yopmeos dalam menerima tamu dari luar.
+                        </p>
+                    </div>
+                </td>
+                <td>
+                    <div class="card">
+                        <div class="card-title">PENGGUNAAN KONTEKSTUAL</div>
+                        <div class="card-subtitle">Peran dalam Peradaban</div>
+                        <p style="font-size: 8.5pt; margin-top: 0; margin-bottom: 6px; color: #334155;">
+                            Tari Balenggang rutin dipentaskan pada berbagai momentum penting peradaban dan kemasyarakatan di Kampung Yopmeos:
+                        </p>
+                        <ul>
+                            <li><strong>Penyambutan Tamu Kehormatan:</strong> Pejabat pemerintah, tokoh gereja, dan tamu luar daerah.</li>
+                            <li><strong>Festival Budaya & Keagamaan:</strong> Peringatan Hari Pekabaran Injil dan festival budaya Teluk Wondama.</li>
+                            <li><strong>Upacara Buka Sasi:</strong> Mengiringi prosesi panen raya hasil laut bersama warga.</li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+        <!-- Footer -->
+        <div class="footer">
+            <table class="footer-table">
+                <tr>
+                    <td>Dokumen Profil Kampung Yopmeos (Versi Lengkap) &mdash; Disusun oleh Tim KKN 29 Universitas Papua & Pemerintah Kampung Yopmeos (2026)</td>
+                    <td class="text-right">Kampung Yopmeos - Dokumen Resmi Warisan Adat & Budaya | Halaman 2 dari 2</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>
