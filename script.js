@@ -71,4 +71,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
         observer.observe(statsSection);
     }
+    
+    // Tambahkan kode berikut di dalam/akhir script.js Anda
+
+    // Inisialisasi Peta Leaflet untuk Kampung Yopmeos
+    document.addEventListener('DOMContentLoaded', () => {
+    const mapElement = document.getElementById('map');
+    
+    if (mapElement) {
+        // Koordinat Teluk Wondama / Yopmeos (Sekitar -2.44, 134.25)
+        const yopmeosCoords = [-2.4451, 134.2541];
+
+        // Buat objek peta
+        const map = L.map('map').setView(yopmeosCoords, 12);
+
+        // Tambahkan Tile Layer (OpenStreetMap)
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // Tambahkan Penanda / Marker
+        const marker = L.marker(yopmeosCoords).addTo(map);
+        
+        // Popup saat Marker diklik
+        marker.bindPopup(`
+            <div style="text-align: center;">
+                <b style="font-size: 14px; color: #0284C7;">Kampung Yopmeos</b><br>
+                Distrik Windesi, Teluk Wondama<br>
+                <small>Papua Barat</small>
+            </div>
+        `).openPopup();
+    }
+});
 });
